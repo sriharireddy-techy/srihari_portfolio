@@ -17,6 +17,7 @@ npm run dev
 
 ## Optional additions before publishing
 
+- Add your portrait photo as `public/profile.jpg` so the Hero photo card displays it directly.
 - Add your resume PDF as `public/resume.pdf` so the Hero **Resume** link opens it directly.
 - Add a public repository link for **Urban Mobility Vision** in `data/portfolio.ts` if you publish that hackathon repo.
 

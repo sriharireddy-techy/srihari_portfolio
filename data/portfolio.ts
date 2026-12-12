@@ -33,14 +33,18 @@ export const PROFILE = {
   headlineBio:
     "Computer Science undergraduate at VIT specializing in Information Security, " +
     "focused on backend engineering, distributed reliability, and AI-powered applications.",
+  aboutGreeting: "Hi there!",
+  aboutLead:
+    "I build backend systems, applied AI pipelines, and full-stack tools — " +
+    "from concurrent payment engines and SDN traffic slicers to edge NLP " +
+    "models and SQL analyzers.",
   aboutParagraphs: [
-    "I’m pursuing a B.Tech in Computer Science and Engineering with a " +
-      "specialization in Information Security at Vellore Institute of Technology (8.83 CGPA).",
-    "I build RESTful services with Python and FastAPI, integrate PostgreSQL and " +
-      "Oracle databases, design secure authentication flows, and ship end-to-end " +
-      "machine learning pipelines.",
-    "Across systems programming, SDN networking, compiler tooling, and applied AI, " +
-      "I focus on taking problem statements from architecture to tested, observable software.",
+    "Right now I’m pursuing my B.Tech in Computer Science and Engineering " +
+      "(Information Security) at Vellore Institute of Technology (8.83 CGPA), " +
+      "focusing on Python, FastAPI, PostgreSQL/Oracle databases, and machine learning.",
+    "I like taking messy systems problems from architecture to tested code — " +
+      "whether that means preventing bufferbloat in software-defined networks, " +
+      "enforcing double-entry ledger integrity, or running quantized transformers offline.",
   ],
   location: "Vellore, India",
   email: "sriharireddygadi@gmail.com",
@@ -48,7 +52,7 @@ export const PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/srihari-reddy-gadi/",
   xUrl: "https://x.com/Srihari_014",
   discordUrl: "https://discord.gg/UQNqBtvEN",
-  avatarUrl: "https://avatars.githubusercontent.com/u/197041383?v=4",
+  photoPath: "/profile.jpg",
   resumePath: "/resume.pdf",
 };
 

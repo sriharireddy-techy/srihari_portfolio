@@ -24,8 +24,8 @@ import {
   MessageSquare,
   ShieldCheck,
   Terminal,
+  User,
 } from "lucide-react";
-import { Hero3DCanvas } from "@/components/Hero3DCanvas";
 import {
   FOCUS_AREAS,
   PROFILE,
@@ -171,6 +171,63 @@ function TiltCard3D({
           {children}
         </div>
       </motion.div>
+    </div>
+  );
+}
+
+function HeroPhotoCard() {
+  const [photoMissing, setPhotoMissing] = useState(false);
+
+  return (
+    <div className="relative mx-auto w-full max-w-[360px]">
+      <div
+        aria-hidden="true"
+        className={
+          "absolute -bottom-2.5 -right-2.5 inset-0 translate-x-1.5 translate-y-1.5 " +
+          "rounded-2xl bg-[#9aa8ff]/90 pointer-events-none"
+        }
+      />
+
+      <TiltCard3D
+        maxTilt={6}
+        className="relative overflow-hidden rounded-2xl border border-line/80 bg-[#0d111a]"
+      >
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl">
+          {!photoMissing ? (
+            <img
+              src={PROFILE.photoPath}
+              alt={`${PROFILE.fullName} portrait`}
+              fetchPriority="high"
+              onError={() => setPhotoMissing(true)}
+              className="h-full w-full object-cover object-center"
+            />
+          ) : (
+            <div
+              className={
+                "flex h-full w-full flex-col items-center justify-center p-8 text-center " +
+                "bg-gradient-to-br from-[#141925] via-[#0e121a] to-[#090b10]"
+              }
+            >
+              <div
+                className={
+                  "mb-5 flex h-20 w-20 items-center justify-center rounded-full " +
+                  "border border-accent/40 bg-accent/10 text-accent"
+                }
+              >
+                <User size={34} />
+              </div>
+              <div className="text-lg font-semibold tracking-tight">
+                {PROFILE.fullName}
+              </div>
+              <p className="mt-2 text-xs leading-5 text-muted">
+                Add your portrait image at{" "}
+                <code className="text-accent">public/profile.jpg</code> to
+                display it here.
+              </p>
+            </div>
+          )}
+        </div>
+      </TiltCard3D>
     </div>
   );
 }
@@ -340,7 +397,7 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.1 }}
               style={{ perspective: "1200px" }}
             >
-              <Hero3DCanvas />
+              <HeroPhotoCard />
             </motion.div>
           </div>
         </section>
@@ -514,29 +571,34 @@ export default function Home() {
 
         {/* About Section */}
         <section id="about" className="section">
-          <div className="container scroll-3d-reveal grid lg:grid-cols-[0.85fr_1.15fr] gap-12 items-start">
-            <div>
-              <div className="eyebrow mb-4">About Me</div>
-              <h2 className="text-4xl font-semibold tracking-tight">
-                Curious by nature.
-                <br />
-                <span className="text-accent">Builder by practice.</span>
+          <div className="container scroll-3d-reveal">
+            <div className="mb-10">
+              <div className="eyebrow flex items-center gap-4">
+                <span>About</span>
+                <span className="h-px flex-1 max-w-[260px] bg-line" />
+              </div>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-accent">
+                {PROFILE.aboutGreeting}
               </h2>
+            </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-3.5">
-                <TiltCard3D className="p-4" maxTilt={9}>
-                  <div className="flex items-center gap-2 text-xs text-accent mb-1">
+            <div className="grid lg:grid-cols-[0.72fr_1.28fr] gap-10 items-start">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-3.5">
+                <TiltCard3D className="p-5" maxTilt={8}>
+                  <div className="flex items-center gap-2 text-xs text-accent mb-1.5">
                     <GraduationCap size={14} />
                     <span>VIT Vellore</span>
                   </div>
                   <div className="text-2xl font-semibold">8.83 CGPA</div>
-                  <div className="text-xs muted mt-1">B.Tech CSE (InfoSec)</div>
+                  <div className="text-xs muted mt-1">
+                    B.Tech CSE · Information Security
+                  </div>
                 </TiltCard3D>
 
-                <TiltCard3D className="p-4" maxTilt={9}>
-                  <div className="flex items-center gap-2 text-xs text-accent mb-1">
+                <TiltCard3D className="p-5" maxTilt={8}>
+                  <div className="flex items-center gap-2 text-xs text-accent mb-1.5">
                     <Github size={14} />
-                    <span>Open Source</span>
+                    <span>GitHub</span>
                   </div>
                   <div className="text-2xl font-semibold">15+ Repos</div>
                   <div className="text-xs muted mt-1">
@@ -544,12 +606,18 @@ export default function Home() {
                   </div>
                 </TiltCard3D>
               </div>
-            </div>
 
-            <div className="text-muted leading-8 space-y-5 text-base">
-              {PROFILE.aboutParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+              <div>
+                <p className="text-2xl sm:text-[28px] font-medium text-[#f4f6fb] leading-[1.35] tracking-[-.02em]">
+                  {PROFILE.aboutLead}
+                </p>
+
+                <div className="mt-6 space-y-4 text-sm sm:text-base text-muted leading-7">
+                  {PROFILE.aboutParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
